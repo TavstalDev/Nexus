@@ -1,8 +1,8 @@
 plugins {
     java
-    id("org.jetbrains.gradle.plugin.idea-ext") version "1.1.8"
-    id("xyz.jpenilla.run-velocity") version "2.3.1"
-    id("net.kyori.blossom") version "2.1.0"
+    id("org.jetbrains.gradle.plugin.idea-ext") version "1.4.1"
+    id("xyz.jpenilla.run-velocity") version "3.1.0"
+    id("net.kyori.blossom") version "2.2.0"
 }
 
 val javaVersion: String by project
