@@ -1,3 +1,3 @@
-rootProject.name = "Nexus"
+rootProject.name = "nexus"
 include("proxy")
 include("papermc")
