@@ -1,10 +1,10 @@
-package io.github.tavstaldev.nexus.command;
+package com.github.TavstalDev.nexus.command;
 
+import com.github.TavstalDev.nexus.Nexus;
+import com.github.TavstalDev.nexus.services.customChat.ICustomChatService;
+import com.github.TavstalDev.nexus.util.MessageUtils;
 import com.velocitypowered.api.proxy.Player;
-import io.github.tavstaldev.nexus.Nexus;
-import io.github.tavstaldev.nexus.managers.CustomChatManager;
-import io.github.tavstaldev.nexus.util.ChatUtil;
-import io.github.tavstaldev.nexus.util.MessageUtil;
+import lombok.SneakyThrows;
 
 import java.util.Map;
 
@@ -13,6 +13,8 @@ import java.util.Map;
  * messages to specific chat channels or toggle their participation in those channels.
  */
 public class CustomChatCommand extends CommandBase {
+    private final ICustomChatService customChatService;
+
     /**
      * The name of the custom chat channel associated with this command.
      */
@@ -27,6 +29,7 @@ public class CustomChatCommand extends CommandBase {
      * @param permission  The permission required to execute the command.
      * @param aliases     An array of aliases for the command.
      */
+    @SneakyThrows
     public CustomChatCommand(String chatName, String baseCommand, String permission, String[] aliases) {
         super(baseCommand,
                 " <message>",
@@ -35,6 +38,7 @@ public class CustomChatCommand extends CommandBase {
                 aliases
         );
         this.chatName = chatName;
+        this.customChatService = Nexus.instance.getRequiredService(ICustomChatService.class);
     }
 
     /**
@@ -50,14 +54,14 @@ public class CustomChatCommand extends CommandBase {
 
         // Ensure the command source is a player.
         if (!(source instanceof Player player)) {
-            MessageUtil.sendRichMsg(source, Nexus.plugin.getMessages().getGeneralPlayerOnly());
+            MessageUtils.sendRichMsg(source, messages.getCommands().getPlayerOnly());
             return;
         }
 
         // Retrieve the custom chat configuration by name.
-        var customChat = Nexus.plugin.getConfig().getCustomChatByName(chatName);
+        var customChat = settings.getCustomChatByName(chatName);
         if (customChat == null) {
-            MessageUtil.sendRichMsg(source, Nexus.plugin.getMessages().getGeneralErrorOccurred());
+            MessageUtils.sendRichMsg(source, messages.getGeneral().getErrorOccurred());
             return;
         }
 
@@ -66,14 +70,14 @@ public class CustomChatCommand extends CommandBase {
         // Handle the case where no message is provided.
         if (args.length < 1) {
             if (!customChat.isAllowToggle()) {
-                MessageUtil.sendRichMsg(source, Nexus.plugin.getMessages().getGeneralCommandSyntax(), Map.of(
+                MessageUtils.sendRichMsg(source, messages.getCommands().getSyntax(), Map.of(
                         "syntax", this.syntax,
                         "command", this.baseCommand
                 ));
                 return;
             }
             // Toggle the player's participation in the custom chat channel.
-            CustomChatManager.toggleChat(player, chatName);
+            customChatService.toggleChat(player, chatName);
             return;
         }
 
@@ -84,13 +88,13 @@ public class CustomChatCommand extends CommandBase {
 
         // Build the message to be sent to the custom chat channel.
         var message = String.join(" ", args);
-        var msg = ChatUtil.buildMessage(format, Map.of(
+        var msg = MessageUtils.buildMessageComp(format, Map.of(
                 "player", player.getUsername(),
                 "message", message
         ));
 
         // Send the message to all players in the custom chat channel.
-        Nexus.plugin.getProxy().getAllPlayers().stream()
+        Nexus.instance.getProxy().getAllPlayers().stream()
                 .filter(otherPlayer -> (!requiredPermission || otherPlayer.hasPermission(chatPermission)) || otherPlayer.equals(player))
                 .forEach(otherPlayer -> otherPlayer.sendMessage(msg));
     }

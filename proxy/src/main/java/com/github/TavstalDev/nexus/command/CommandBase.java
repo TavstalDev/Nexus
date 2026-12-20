@@ -1,15 +1,25 @@
-package io.github.tavstaldev.nexus.command;
+package com.github.TavstalDev.nexus.command;
 
+import com.github.TavstalDev.nexus.config.Messages;
+import com.github.TavstalDev.nexus.config.Settings;
+import com.github.TavstalDev.nexus.services.config.IConfigService;
+import com.github.TavstalDev.nexus.services.logger.INexusLogger;
 import com.velocitypowered.api.command.CommandManager;
 import com.velocitypowered.api.command.CommandMeta;
 import com.velocitypowered.api.command.SimpleCommand;
-import io.github.tavstaldev.nexus.Nexus;
+import com.github.TavstalDev.nexus.Nexus;
+import lombok.SneakyThrows;
 
 /**
  * The CommandBase class serves as an abstract base for all commands in the Nexus plugin.
  * It provides common functionality such as command registration, unregistration, and permission checks.
  */
 public abstract class CommandBase implements SimpleCommand {
+    protected final INexusLogger logger;
+    protected final IConfigService configService;
+    protected final Settings settings;
+    protected final Messages messages;
+
     /**
      * The base name of the command.
      */
@@ -44,34 +54,39 @@ public abstract class CommandBase implements SimpleCommand {
      * @param permission  The permission required to execute the command.
      * @param aliases     An array of aliases for the command.
      */
+    @SneakyThrows
     public CommandBase(String baseCommand, String syntax, String description, String permission, String[] aliases) {
         this.baseCommand = baseCommand;
         this.syntax = syntax;
         this.description = description;
         this.permission = permission;
         this.aliases = aliases;
+        this.logger = Nexus.instance.getService(INexusLogger.class);
+        this.configService = Nexus.instance.getRequiredService(IConfigService.class);
+        settings = configService.getSettings();
+        messages = configService.getMessages();
     }
 
     /**
      * Registers the command with the Velocity command manager.
      */
     public void register() {
-        CommandManager commandManager = Nexus.plugin.getProxy().getCommandManager();
+        CommandManager commandManager = Nexus.instance.getProxy().getCommandManager();
         CommandMeta commandMeta = commandManager.metaBuilder(baseCommand)
                 .aliases(aliases)
-                .plugin(Nexus.plugin)
+                .plugin(Nexus.instance)
                 .build();
         commandManager.register(commandMeta, this);
-        Nexus.plugin.getLogger().info("Registered command: " + baseCommand);
+        logger.debug("Registered command: " + baseCommand);
     }
 
     /**
      * Unregisters the command from the Velocity command manager.
      */
     public void unregister() {
-        CommandManager commandManager = Nexus.plugin.getProxy().getCommandManager();
+        CommandManager commandManager = Nexus.instance.getProxy().getCommandManager();
         commandManager.unregister(baseCommand);
-        Nexus.plugin.getLogger().info("Unregistered command: " + baseCommand);
+        logger.debug("Unregistered command: " + baseCommand);
     }
 
     /**

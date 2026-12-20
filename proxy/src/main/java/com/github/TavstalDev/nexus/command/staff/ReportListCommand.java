@@ -1,21 +1,19 @@
-package io.github.tavstaldev.nexus.command.staff;
+package com.github.TavstalDev.nexus.command.staff;
 
-import io.github.tavstaldev.nexus.Nexus;
-import io.github.tavstaldev.nexus.command.CommandBase;
-import io.github.tavstaldev.nexus.util.MessageUtil;
+import com.github.TavstalDev.nexus.Nexus;
+import com.github.TavstalDev.nexus.command.CommandBase;
+import com.github.TavstalDev.nexus.services.reports.IPlayerReportService;
+import com.github.TavstalDev.nexus.util.MessageUtils;
+import lombok.SneakyThrows;
 
 import java.util.ArrayList;
 import java.util.Map;
 
-/**
- * The ReportListCommand class handles the "reportlist" command, which allows staff members
- * to view a paginated list of active player reports.
- */
+/** {@inheritDoc} */
 public class ReportListCommand extends CommandBase {
+    private final IPlayerReportService playerReportService;
 
-    /**
-     * Constructs a ReportListCommand instance with predefined command details.
-     */
+    @SneakyThrows
     public ReportListCommand() {
         super("reportlist",
                 "",
@@ -23,15 +21,10 @@ public class ReportListCommand extends CommandBase {
                 "nexus.command.reportlist",
                 new String[]{"rl", "reports"}
         );
+        this.playerReportService = Nexus.instance.getRequiredService(IPlayerReportService.class);
     }
 
-    /**
-     * Executes the "reportlist" command. Displays a paginated list of active reports
-     * to the command source. Handles invalid page numbers and empty report lists.
-     *
-     * @param invocation The invocation context of the command, containing the source
-     *                   and arguments.
-     */
+    /** {@inheritDoc} */
     @Override
     public void execute(final Invocation invocation) {
         var source = invocation.source();
@@ -44,7 +37,7 @@ public class ReportListCommand extends CommandBase {
                 if (page < 1)
                     page = 1;
             } catch (NumberFormatException e) {
-                MessageUtil.sendRichMsg(source, Nexus.plugin.getMessages().getGeneralInvalidNumber(), Map.of(
+                MessageUtils.sendRichMsg(source, messages.getGeneral().getInvalidNumber(), Map.of(
                         "number", invocation.arguments()[0]
                 ));
                 return;
@@ -52,9 +45,9 @@ public class ReportListCommand extends CommandBase {
         }
 
         // Retrieve the list of active reports.
-        var reports = new ArrayList<>(Nexus.plugin.getReports());
+        var reports = new ArrayList<>(playerReportService.get());
         if (reports.isEmpty()) {
-            MessageUtil.sendRichMsg(source, Nexus.plugin.getMessages().getPlayerReportEmpty());
+            MessageUtils.sendRichMsg(source, messages.getCommands().getPlayerReports().getEmpty());
             return;
         }
 
@@ -65,7 +58,7 @@ public class ReportListCommand extends CommandBase {
             page = totalPages;
 
         // Send the header message.
-        MessageUtil.sendRichMsg(source, Nexus.plugin.getMessages().getPlayerReportHeader());
+        MessageUtils.sendRichMsg(source, messages.getCommands().getPlayerReports().getHeader());
 
         // Display the reports for the current page.
         for (int i = 0; i < itemsPerPage; i++) {
@@ -73,7 +66,7 @@ public class ReportListCommand extends CommandBase {
             if (index >= reports.size())
                 break;
             var report = reports.get(index);
-            MessageUtil.sendRichMsg(source, Nexus.plugin.getMessages().getPlayerReportFormat(), Map.of(
+            MessageUtils.sendRichMsg(source, messages.getCommands().getPlayerReports().getFormat(), Map.of(
                     "player", report.getReporterName(),
                     "reason", report.getReason(),
                     "reported", report.getTargetName()
@@ -81,7 +74,7 @@ public class ReportListCommand extends CommandBase {
         }
 
         // Send the footer message with pagination details.
-        MessageUtil.sendRichMsg(source, Nexus.plugin.getMessages().getPlayerReportFooter(), Map.of(
+        MessageUtils.sendRichMsg(source, messages.getCommands().getPlayerReports().getFooter(), Map.of(
                 "current", page,
                 "max", totalPages
         ));
