@@ -15,10 +15,16 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * Limits command execution rate to mitigate crash attempts.
+ */
 public class CommandEventListener implements AwaitingEventExecutor<CommandExecuteEvent> {
     private final IConfigService configService;
     private final Map<UUID, Integer> executions = new ConcurrentHashMap<>();
 
+    /**
+     * Registers the command listener.
+     */
     public CommandEventListener(Nexus plugin, IConfigService configService) {
         this.configService = configService;
         plugin.getProxy().getEventManager().register(plugin, CommandExecuteEvent.class, this);

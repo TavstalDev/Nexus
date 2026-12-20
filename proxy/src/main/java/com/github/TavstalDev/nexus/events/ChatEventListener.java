@@ -10,9 +10,15 @@ import net.kyori.adventure.text.Component;
 
 import java.util.Map;
 
+/**
+ * Routes messages to toggled custom chat channels.
+ */
 public class ChatEventListener {
     private final ICustomChatService chatService;
 
+    /**
+     * Registers the chat listener.
+     */
     public ChatEventListener(Nexus plugin, ICustomChatService chatService) {
         this.chatService = chatService;
         plugin.getProxy().getEventManager().register(plugin, this);
@@ -20,6 +26,9 @@ public class ChatEventListener {
 
 
     @Subscribe
+    /**
+     * Handles chat events and forwards messages when a custom chat is toggled.
+     */
     public void onChat(PlayerChatEvent event) {
         Player player = event.getPlayer();
 

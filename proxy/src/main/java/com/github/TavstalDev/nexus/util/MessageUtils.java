@@ -14,8 +14,14 @@ import java.util.Map;
  * The MessageUtil class provides utility methods for sending rich messages to players or command sources.
  * It supports parameterized messages and color code translations.
  */
+/**
+ * Message formatting and sending helpers.
+ */
 public class MessageUtils {
 
+    /**
+     * Replaces {@code %key%} placeholders in a message.
+     */
     public static String buildMessage(@NotNull String message, @NotNull Map<String, Object> parameters) {
         String rawMessage = message;
 
@@ -33,16 +39,25 @@ public class MessageUtils {
         return rawMessage;
     }
 
+    /**
+     * Builds a formatted Adventure component from a message and placeholders.
+     */
     public static Component buildMessageComp(@NotNull String message, @NotNull Map<String, Object> parameters) {
         return AdventureUtils.parse(buildMessage(message, parameters), true);
     }
 
     @SneakyThrows
+    /**
+     * Sends a formatted message to a command source.
+     */
     public static void sendRichMsg(CommandSource player, String message) {
         message = message.replace("%prefix%", Nexus.instance.getRequiredService(IConfigService.class).getSettings().getPrefix());
         player.sendMessage(AdventureUtils.parse(message, true));
     }
 
+    /**
+     * Sends a formatted message with placeholders to a command source.
+     */
     public static void sendRichMsg(CommandSource player, String message, Map<String, Object> parameters) {
         sendRichMsg(player, buildMessage(message, parameters));
     }

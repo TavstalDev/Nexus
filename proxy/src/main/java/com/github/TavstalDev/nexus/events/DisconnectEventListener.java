@@ -12,11 +12,17 @@ import com.velocitypowered.api.proxy.Player;
 
 import java.util.Map;
 
+/**
+ * Handles player disconnect actions such as staff tracking and notifications.
+ */
 public class DisconnectEventListener {
     private final Nexus plugin;
     private final IConfigService configService;
     private final IStaffService staffService;
 
+    /**
+     * Registers the disconnect listener.
+     */
     public DisconnectEventListener(Nexus plugin, IConfigService configService, IStaffService staffService) {
         this.plugin = plugin;
         this.configService = configService;

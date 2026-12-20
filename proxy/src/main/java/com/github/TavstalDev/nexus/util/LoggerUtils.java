@@ -2,6 +2,9 @@ package com.github.TavstalDev.nexus.util;
 
 import org.jetbrains.annotations.NotNull;
 
+/**
+ * Small logging/color helpers.
+ */
 public class LoggerUtils {
     public static final String ANSI_RED = "\u001B[31m";
     public static final String ANSI_GREEN = "\u001B[32m";

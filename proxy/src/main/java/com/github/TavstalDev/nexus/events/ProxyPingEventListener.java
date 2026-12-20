@@ -17,6 +17,9 @@ import org.jetbrains.annotations.Nullable;
 import java.util.HashSet;
 import java.util.concurrent.ThreadLocalRandom;
 
+/**
+ * Customizes the proxy server list ping response.
+ */
 public class ProxyPingEventListener implements AwaitingEventExecutor<ProxyPingEvent> {
     private final Nexus plugin;
     private final INexusLogger logger;

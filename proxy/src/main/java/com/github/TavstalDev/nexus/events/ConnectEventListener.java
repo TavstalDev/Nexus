@@ -14,10 +14,16 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 
+/**
+ * Handles staff server-switch notifications.
+ */
 public class ConnectEventListener implements AwaitingEventExecutor<ServerConnectedEvent> {
     private final IConfigService configService;
     private final IStaffService staffService;
 
+    /**
+     * Registers the connect listener.
+     */
     public ConnectEventListener(Nexus plugin, IConfigService configService, IStaffService staffService) {
         this.configService = configService;
         this.staffService = staffService;

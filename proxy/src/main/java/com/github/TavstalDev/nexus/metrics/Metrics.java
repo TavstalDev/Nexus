@@ -38,6 +38,9 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.zip.GZIPOutputStream;
 
+/**
+ * bStats metrics integration for Velocity.
+ */
 public class Metrics {
 
     /** A factory to create new Metrics classes. */

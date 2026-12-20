@@ -43,6 +43,10 @@ import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
+/**
+ * Main Velocity plugin entry point for Nexus.
+ * Handles service initialization, command/event registration, and shutdown cleanup.
+ */
 @Plugin(
         id = "nexus",
         name = "nexusProxy",

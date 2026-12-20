@@ -15,6 +15,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 
+/**
+ * Handles pre-connect checks for maintenance, reports, and staff join notifications.
+ */
 public class PreConnectEventListener implements AwaitingEventExecutor<ServerPreConnectEvent> {
     private final Nexus plugin;
     private final IConfigService configService;
