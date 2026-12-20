@@ -1,41 +1,29 @@
-package io.github.tavstaldev.nexus.events;
+package com.github.TavstalDev.nexus.events;
 
+import com.github.TavstalDev.nexus.services.config.IConfigService;
+import com.github.TavstalDev.nexus.services.staff.IStaffService;
+import com.github.TavstalDev.nexus.util.MessageUtils;
 import com.velocitypowered.api.event.AwaitingEventExecutor;
 import com.velocitypowered.api.event.EventTask;
 import com.velocitypowered.api.event.player.ServerConnectedEvent;
 import com.velocitypowered.api.proxy.Player;
-import io.github.tavstaldev.nexus.Nexus;
-import io.github.tavstaldev.nexus.NexusConstants;
-import io.github.tavstaldev.nexus.util.ChatUtil;
+import com.github.TavstalDev.nexus.Nexus;
+import com.github.TavstalDev.nexus.NexusConstants;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 
-/**
- * The ConnectEventListener class listens for server connection events and handles
- * staff-related functionality, such as notifying other staff members when a staff
- * member switches servers.
- */
 public class ConnectEventListener implements AwaitingEventExecutor<ServerConnectedEvent> {
+    private final IConfigService configService;
+    private final IStaffService staffService;
 
-    /**
-     * Registers the ConnectEventListener with the Velocity event manager.
-     * This allows the listener to handle ServerConnectedEvent events.
-     */
-    public void register() {
-        var plugin = Nexus.plugin;
+    public ConnectEventListener(Nexus plugin, IConfigService configService, IStaffService staffService) {
+        this.configService = configService;
+        this.staffService = staffService;
         plugin.getProxy().getEventManager().register(plugin, ServerConnectedEvent.class, this);
-        plugin.getLogger().debug("Registered ServerConnectedEvent");
     }
 
-    /**
-     * Handles the ServerConnectedEvent asynchronously. If the player is a staff member,
-     * it adds them to the staff manager and notifies other staff members about the server switch.
-     *
-     * @param event The ServerConnectedEvent containing the player and server details.
-     * @return An EventTask that executes the staff notification logic asynchronously, or null if no action is needed.
-     */
     public @Nullable EventTask executeAsync(ServerConnectedEvent event) {
         return EventTask.async(() -> {
             // Check if the player is switching from another server.
@@ -50,18 +38,18 @@ public class ConnectEventListener implements AwaitingEventExecutor<ServerConnect
             }
 
             // Add the staff member to the staff manager.
-            Nexus.plugin.getStaffManager().addStaff(player.getUniqueId());
-            var rawMessage = Nexus.plugin.getMessages().getStaffSwitch();
+            staffService.add(player.getUniqueId());
+            var rawMessage = configService.getMessages().getStaff().getSwitchServer();
 
             // Build the staff switch notification message.
-            Component message = ChatUtil.buildMessage(rawMessage, Map.of(
+            Component message = MessageUtils.buildMessageComp(rawMessage, Map.of(
                     "player", player.getUsername(),
                     "from", event.getPreviousServer().get().getServerInfo().getName(),
                     "to", event.getServer().getServerInfo().getName()
             ));
 
             // Notify all other staff members about the server switch.
-            Nexus.plugin.getProxy().getAllPlayers()
+            Nexus.instance.getProxy().getAllPlayers()
                     .stream()
                     .filter(x -> x != player && x.hasPermission(NexusConstants.STAFF_PERMISSION))
                     .forEach(x -> x.sendMessage(message));

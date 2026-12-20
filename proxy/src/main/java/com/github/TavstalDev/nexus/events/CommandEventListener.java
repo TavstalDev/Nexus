@@ -1,11 +1,12 @@
-package io.github.tavstaldev.nexus.events;
+package com.github.TavstalDev.nexus.events;
 
+import com.github.TavstalDev.nexus.Nexus;
+import com.github.TavstalDev.nexus.services.config.IConfigService;
 import com.velocitypowered.api.command.CommandSource;
 import com.velocitypowered.api.event.AwaitingEventExecutor;
 import com.velocitypowered.api.event.EventTask;
 import com.velocitypowered.api.event.command.CommandExecuteEvent;
 import com.velocitypowered.api.proxy.Player;
-import io.github.tavstaldev.nexus.Nexus;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.Nullable;
 
@@ -14,41 +15,22 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
-/**
- * The CommandEventListener class listens for command execution events and implements
- * anti-crash functionality by limiting the number of commands a player can execute
- * within a specified time frame.
- */
 public class CommandEventListener implements AwaitingEventExecutor<CommandExecuteEvent> {
-    /**
-     * A map that tracks the number of commands executed by each player, identified by their UUID.
-     */
-    private static final Map<UUID, Integer> executions = new ConcurrentHashMap<>();
+    private final IConfigService configService;
+    private final Map<UUID, Integer> executions = new ConcurrentHashMap<>();
 
-    /**
-     * Registers the CommandEventListener with the Velocity event manager.
-     * This allows the listener to handle CommandExecuteEvent events.
-     */
-    public void register() {
-        var plugin = Nexus.plugin;
+    public CommandEventListener(Nexus plugin, IConfigService configService) {
+        this.configService = configService;
         plugin.getProxy().getEventManager().register(plugin, CommandExecuteEvent.class, this);
-        plugin.getLogger().debug("Registered CommandEventListener");
     }
 
-    /**
-     * Handles the CommandExecuteEvent asynchronously. Implements anti-crash functionality
-     * by disconnecting players who exceed the allowed number of commands within the configured time frame.
-     *
-     * @param event The CommandExecuteEvent containing the command source and other details.
-     * @return An EventTask that executes the anti-crash logic asynchronously, or null if the source is not a player.
-     */
     public @Nullable EventTask executeAsync(CommandExecuteEvent event) {
         return EventTask.async(() -> {
             CommandSource source = event.getCommandSource();
             if (!(source instanceof Player player)) {
                 return;
             }
-            var antiCrasher = Nexus.plugin.getConfig().getAntiCrashHandler();
+            var antiCrasher = configService.getSettings().getAntiCrashHandler();
             if (!antiCrasher.isEnabled()) {
                 return;
             }
@@ -61,12 +43,11 @@ public class CommandEventListener implements AwaitingEventExecutor<CommandExecut
             }
 
             if (!executions.containsKey(uuid)) {
-                Nexus.plugin.getProxy().getScheduler().buildTask(Nexus.plugin, () ->
+                Nexus.instance.getProxy().getScheduler().buildTask(Nexus.instance, () ->
                         executions.remove(uuid)).delay(antiCrasher.getClearTime(), TimeUnit.MILLISECONDS
                 ).schedule();
             }
             executions.put(uuid, count);
-
         });
     }
 }

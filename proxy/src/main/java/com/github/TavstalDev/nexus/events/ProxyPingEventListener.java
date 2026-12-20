@@ -1,56 +1,48 @@
-package io.github.tavstaldev.nexus.events;
+package com.github.TavstalDev.nexus.events;
 
+import com.github.TavstalDev.nexus.services.config.IConfigService;
+import com.github.TavstalDev.nexus.services.logger.INexusLogger;
+import com.github.TavstalDev.nexus.services.staff.IStaffService;
+import com.github.TavstalDev.nexus.util.AdventureUtils;
 import com.velocitypowered.api.event.AwaitingEventExecutor;
 import com.velocitypowered.api.event.EventTask;
 import com.velocitypowered.api.event.proxy.ProxyPingEvent;
 import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.server.RegisteredServer;
 import com.velocitypowered.api.proxy.server.ServerPing;
-import io.github.tavstaldev.nexus.Nexus;
-import io.github.tavstaldev.nexus.util.ChatUtil;
+import com.github.TavstalDev.nexus.Nexus;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashSet;
 import java.util.concurrent.ThreadLocalRandom;
 
-/**
- * The ProxyPingEventListener class listens for ProxyPingEvent events and modifies
- * the server ping response based on the server's configuration. This includes
- * customizing the MOTD, player count, and server favicon.
- */
 public class ProxyPingEventListener implements AwaitingEventExecutor<ProxyPingEvent> {
+    private final Nexus plugin;
+    private final INexusLogger logger;
+    private final IConfigService configService;
+    private final IStaffService staffService;
 
-    /**
-     * Registers the ProxyPingEventListener with the Velocity event manager.
-     * This allows the listener to handle ProxyPingEvent events.
-     */
-    public void register() {
-        var plugin = Nexus.plugin;
+    public ProxyPingEventListener(Nexus plugin, INexusLogger loggerBase,
+                                  IConfigService configService, IStaffService staffService) {
+        this.plugin = plugin;
+        this.logger = loggerBase.withModule(ProxyPingEventListener.class);
+        this.configService = configService;
+        this.staffService = staffService;
         plugin.getProxy().getEventManager().register(plugin, ProxyPingEvent.class, this);
-        plugin.getLogger().debug("Registered ProxyPingEventListener");
     }
-
-    /**
-     * Handles the ProxyPingEvent asynchronously. Modifies the server ping response
-     * based on the configuration, including player count spoofing, MOTD selection,
-     * and favicon customization.
-     *
-     * @param event The ProxyPingEvent containing the ping request and response details.
-     * @return An EventTask that executes the ping modification logic asynchronously, or null if no action is needed.
-     */
+    
     public @Nullable EventTask executeAsync(ProxyPingEvent event) {
         return EventTask.async(() -> {
-            var config = Nexus.plugin.getConfig();
+            var config = configService.getSettings();
             var serverPinger = config.getServerPinger();
-            if (!serverPinger.isEnabled()) {
+            if (!serverPinger.isEnabled())
                 return;
-            }
 
             ServerPing.Builder pong = event.getPing().asBuilder();
             int playerCount = 0;
             var targetServers = serverPinger.getSpoofer().getTargetServers();
-            var proxy = Nexus.plugin.getProxy();
+            var proxy = Nexus.instance.getProxy();
             if (targetServers.length == 0) {
                 playerCount = proxy.getPlayerCount();
             } else {
@@ -67,17 +59,12 @@ public class ProxyPingEventListener implements AwaitingEventExecutor<ProxyPingEv
                 pong.clearSamplePlayers();
                 pong.samplePlayers(players);
             }
-
-            if (serverPinger.getFavIcon().isEnabled()) {
-                var favIcon = Nexus.plugin.getFavIconManager().getIcon(serverPinger.getFavIcon().getPath());
-                if (favIcon != null)
-                    pong.favicon(favIcon);
-            }
+            
             pong.description(this.selectMotd());
-            if (serverPinger.getSpoofer().disablePlayerHoverList()) {
+            if (serverPinger.getSpoofer().isDisablePlayerHoverList())
                 pong.clearSamplePlayers();
-            }
-            if (serverPinger.getSpoofer().hidePlayerCount()) {
+            
+            if (serverPinger.getSpoofer().isHidePlayerCount()) {
                 pong.nullPlayers();
             } else {
                 pong.onlinePlayers(playerCount);
@@ -85,36 +72,29 @@ public class ProxyPingEventListener implements AwaitingEventExecutor<ProxyPingEv
             event.setPing(pong.build());
         });
     }
-
-    /**
-     * Selects a random MOTD (Message of the Day) from the configured list of MOTDs.
-     * If only one MOTD is available, it is returned directly. If no MOTDs are found,
-     * a default message is returned.
-     *
-     * @return A Component representing the selected MOTD.
-     */
+    
     private Component selectMotd() {
-        var motds = Nexus.plugin.getConfig().getServerPinger().getMotds();
+        var motds = configService.getSettings().getServerPinger().getMotds();
         if (motds.isEmpty()) {
-            Nexus.plugin.getLogger().warn("No motds found in configuration!");
+            logger.warn("No motds found in configuration!");
             return Component.text("No motds found!");
         }
         // If only one motd is found, return it directly
         if (motds.size() == 1) {
-            var motd = motds.getFirst();
+            var motd = motds.get(0);
             Component motdComponent = Component.empty();
-            motdComponent = motdComponent.append(ChatUtil.translateColors(motd.getLine1(), true));
+            motdComponent = motdComponent.append(AdventureUtils.parse(motd.getLine1(), true));
             motdComponent = motdComponent.append(Component.newline());
-            motdComponent = motdComponent.append(ChatUtil.translateColors(motd.getLine2(), true));
+            motdComponent = motdComponent.append(AdventureUtils.parse(motd.getLine2(), true));
             return motdComponent;
         }
 
         int randomIndex = ThreadLocalRandom.current().nextInt(motds.size());
         var motd = motds.get(randomIndex);
         Component motdComponent = Component.empty();
-        motdComponent = motdComponent.append(ChatUtil.translateColors(motd.getLine1(), true));
+        motdComponent = motdComponent.append(AdventureUtils.parse(motd.getLine1(), true));
         motdComponent = motdComponent.append(Component.newline());
-        motdComponent = motdComponent.append(ChatUtil.translateColors(motd.getLine2(), true));
+        motdComponent = motdComponent.append(AdventureUtils.parse(motd.getLine2(), true));
         return motdComponent;
     }
 }
