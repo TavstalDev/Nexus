@@ -1,38 +1,24 @@
-package io.github.tavstaldev.nexus.config;
+package com.github.TavstalDev.nexus.config;
 
+import com.github.TavstalDev.nexus.config.maintenance.MaintenancePlayer;
 import com.velocitypowered.api.proxy.Player;
-import io.github.tavstaldev.nexus.config.maintenance.MaintenancePlayer;
+import lombok.Getter;
+import lombok.Setter;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.LinkedHashSet;
 
+@Getter
 @ConfigSerializable
-public class MaintenanceSettings {
+@SuppressWarnings("FieldMayBeFinal")
+public class Maintenance {
+    @Setter
     private boolean enabled;
-    private Set<MaintenancePlayer> players;
+    private LinkedHashSet<MaintenancePlayer> players;
 
-    public MaintenanceSettings() {
+    public Maintenance() {
         this.enabled = false;
-        this.players = new HashSet<>();
-    }
-
-    public MaintenanceSettings(boolean enabled, Set<MaintenancePlayer> players) {
-        this.enabled = enabled;
-        this.players = players;
-    }
-
-    public boolean isEnabled() {
-        return enabled;
-    }
-
-    public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
-    }
-
-
-    public Set<MaintenancePlayer> getPlayers() {
-        return players;
+        this.players = new LinkedHashSet<>();
     }
 
     public void addPlayer(String player, Player adder) {

@@ -1,9 +1,11 @@
-package io.github.tavstaldev.nexus.config.reporting;
+package com.github.TavstalDev.nexus.config.reporting;
 
+import lombok.Getter;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
 import java.util.UUID;
 
+@Getter
 @ConfigSerializable
 public class Report {
     private final String reporterName;
@@ -32,33 +34,5 @@ public class Report {
         this.reason = reason;
         this.server = server;
         this.timestamp = timestamp;
-    }
-
-    public String getReporterName() {
-        return reporterName;
-    }
-
-    public UUID getReporterUUID() {
-        return reporterUuid;
-    }
-
-    public String getTargetName() {
-        return targetName;
-    }
-
-    public UUID getTargetUUID() {
-        return targetUuid;
-    }
-
-    public String getReason() {
-        return reason;
-    }
-
-    public String getServer() {
-        return server;
-    }
-
-    public long getTimestamp() {
-        return timestamp;
     }
 }

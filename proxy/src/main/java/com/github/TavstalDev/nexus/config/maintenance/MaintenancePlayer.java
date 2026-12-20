@@ -1,9 +1,11 @@
-package io.github.tavstaldev.nexus.config.maintenance;
+package com.github.TavstalDev.nexus.config.maintenance;
 
+import lombok.Getter;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
 import java.time.LocalDateTime;
 
+@Getter
 @SuppressWarnings("FieldMayBeFinal")
 @ConfigSerializable
 public class MaintenancePlayer {
@@ -21,18 +23,6 @@ public class MaintenancePlayer {
         this.name = name;
         this.addedBy = addedBy;
         this.addedAt = addedAt;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getAddedBy() {
-        return addedBy;
-    }
-
-    public long getAddedAt() {
-        return addedAt;
     }
 
     public LocalDateTime getAddedAtDateTime() {
