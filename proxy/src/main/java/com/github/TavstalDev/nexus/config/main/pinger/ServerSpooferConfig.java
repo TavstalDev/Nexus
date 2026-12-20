@@ -1,8 +1,10 @@
-package io.github.tavstaldev.nexus.config.main.pinger;
+package com.github.TavstalDev.nexus.config.main.pinger;
 
+import lombok.Getter;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
+@Getter
 @SuppressWarnings("FieldMayBeFinal")
 @ConfigSerializable
 public class ServerSpooferConfig {
@@ -27,21 +29,5 @@ public class ServerSpooferConfig {
         this.disablePlayerHoverList = disablePlayerHoverList;
         this.hidePlayerCount = hidePlayerCount;
         this.targetServers = targetServers;
-    }
-
-    public boolean isEnabled() {
-        return enabled;
-    }
-
-    public boolean disablePlayerHoverList() {
-        return disablePlayerHoverList;
-    }
-
-    public boolean hidePlayerCount() {
-        return hidePlayerCount;
-    }
-
-    public String[] getTargetServers() {
-        return targetServers;
     }
 }

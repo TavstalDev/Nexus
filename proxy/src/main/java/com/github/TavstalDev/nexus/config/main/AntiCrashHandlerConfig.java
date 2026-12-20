@@ -1,8 +1,10 @@
-package io.github.tavstaldev.nexus.config.main;
+package com.github.TavstalDev.nexus.config.main;
 
+import lombok.Getter;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
+@Getter
 @SuppressWarnings("FieldMayBeFinal")
 @ConfigSerializable
 public class AntiCrashHandlerConfig {
@@ -29,19 +31,4 @@ public class AntiCrashHandlerConfig {
         this.clearTime = clearTime;
     }
 
-    public boolean isEnabled() {
-        return enabled;
-    }
-
-    public int getCommandLimit() {
-        return commandLimit;
-    }
-
-    public String getMessage() {
-        return message;
-    }
-
-    public int getClearTime() {
-        return clearTime;
-    }
 }
