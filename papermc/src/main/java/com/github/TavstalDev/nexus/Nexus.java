@@ -1,4 +1,4 @@
-package io.github.tavstaldev.nexus;
+package com.github.TavstalDev.nexus;
 
 import org.bukkit.plugin.java.JavaPlugin;
 
