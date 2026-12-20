@@ -12,7 +12,7 @@
  *
  * Violations will result in a ban of your plugin and account from bStats.
  */
-package io.github.tavstaldev.nexus.metrics;
+package com.github.TavstalDev.nexus.metrics;
 
 import com.google.inject.Inject;
 import com.velocitypowered.api.plugin.PluginContainer;
