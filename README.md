@@ -9,52 +9,66 @@
 ![License](https://img.shields.io/github/license/TavstalDev/nexus)
 
 ## Description
-Nexus is a velocity plugin that enhances the management of a Minecraft server network by providing essential features for staff and players.
+Nexus is a Velocity plugin for managing a Minecraft server network. This repository also includes a small Paper companion module.
 
 ## Features
-- Cross-server permission based chats
-- Listing online staff members across all servers
-- Find and send players to different servers
-- Server-wide maintenance mode
-- Global announcements to all players on the network
-- Helpop & Report system for player support
-- Custom MOTD and server list ping responses
+- Cross-server, permission-based custom chat channels
+- Online staff list across the network
+- Find players and send them to another server
+- Maintenance mode with whitelist support
+- Global alerts
+- Helpop and player report system
+- Custom server list MOTD / ping handling
 
 ## Commands
-- `/nexus` - Main command for Nexus plugin
-- `/hub`, `/lobby` - Send player to the hub server
-- `/report <player> <reason>` - Report a player for misconduct
-- `/helpop <message>` - Send a help request to online staff members
-- `/stafflist` - List all online staff members across the network
-- `/reports <page>` - View reported players
-- `/maintenance <add|remove|list|on|off|kickall>` - Manage server maintenance mode
-- `/alert <message>` - Send a global announcement to all players
-- `/find <player>` - Find which server a player is on
-- `/send <player> <server>` - Send a player to a different server on the network
+- `/nexus` - Show plugin information
+- `/alert <message>` - Send a global announcement
+- `/findplayer <player>` - Find which server a player is on (aliases: `whereis`, `where`)
+- `/sendplayer <player> <server>` - Send a player to another server (alias: `moveplayer`)
+- `/maintenance <add|remove|list|on|off|kickall>` - Manage maintenance mode (alias: `maintain`)
+- `/stafflist` - List online staff (aliases: `sl`, `onlinestaff`, `onlinestaffs`)
+- `/report <player> <reason>` - Report a player
+- `/reportlist [page]` - View reports (aliases: `rl`, `reports`)
+- `/helpop <message>` - Send a help request to staff
+- Custom chat commands are created from `config.yml`
 
 ## Permissions
-Most permissions are configurable via the `config.yml` file. Below are some of the static permissions:
-- `nexus.staff` - Marks a player as a staff member, does not grant any commands by itself.
-- `nexus.command.findplayer` - Permission to use the `/find` command.
-- `nexus.command.sendplayer` - Permission to use the `/send` command.
-- `nexus.command.maintenance` - Permission to use all `/maintenance` subcommands.
-- `nexus.command.reportlist` - Permission to use the `/reports` command.
-- `nexus.command.stafflist` - Permission to use the `/stafflist` command.
+Some permissions are configurable in `config.yml`. Static permissions:
+- `nexus.staff` - Marks a player as staff (used by staff tracking)
+- `nexus.command.findplayer` - Use `/findplayer`
+- `nexus.command.sendplayer` - Use `/sendplayer`
+- `nexus.command.maintenance` - Use `/maintenance`
+- `nexus.command.reportlist` - Use `/reportlist`
+- `nexus.command.stafflist` - Use `/stafflist`
+
+## Build
+Requirements:
+- Java 25 toolchain (Gradle toolchain is configured in the project)
+
+Build:
+```bash
+./gradlew build
+```
+
+Outputs:
+- `proxy/build/libs/` - Velocity plugin jar
+- `papermc/build/libs/` - Paper companion jar
+
+## Configuration
+Runtime configuration files are created in the proxy plugin data folder:
+- `config.yml` - Main settings
+- `messages.yml` - Messages
+- `maintenance.json` - Maintenance state
+- `reports.json` - Stored reports
 
 ## Contributing
-
-I welcome contributions! If you have ideas for features, bug fixes, or improvements, please consider contributing to the project.
-
-1.  **Fork** the repository on GitHub.
-2.  **Create a new branch** for your feature or bug fix (e.g., `feature/add-category` or `fix/gui-bug`).
-3.  **Commit your changes** with clear, concise, and descriptive commit messages.
-4.  **Push your branch** to your forked repository.
-5.  **Open a Pull Request** to the `main` branch of this repository, describing your changes.
+1. Fork the repository.
+2. Create a branch for your change.
+3. Commit with clear messages.
+4. Open a pull request.
 
 ## License
-
-This project is licensed under the **GNU General Public License v3.0**. You can find the full license text in the `LICENSE` file within this repository.
+This project is licensed under the **GNU General Public License v3.0**. See [LICENSE](LICENSE).
 
 ## Contact
-
-For any questions, bug reports, or feature requests, please use the [GitHub issue tracker](https://github.com/TavstalDev/Nexus/issues).
+Use the [GitHub issue tracker](https://github.com/TavstalDev/Nexus/issues) for bugs and feature requests.
