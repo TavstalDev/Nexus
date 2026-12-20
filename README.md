@@ -1,10 +1,12 @@
 # Nexus
 
-![Release (latest by date)](https://img.shields.io/github/v/release/TavstalDev/Nexus?style=plastic-square)
-![Workflow Status](https://img.shields.io/github/actions/workflow/status/TavstalDev/Nexus/ghrelease.yml?branch=stable&label=build&style=plastic-square)
-![License](https://img.shields.io/github/license/TavstalDev/Nexus)
-![Downloads](https://img.shields.io/github/downloads/TavstalDev/Nexus/total?style=plastic-square)
-![Issues](https://img.shields.io/github/issues/TavstalDev/Nexus?style=plastic-square)
+![Workflow](https://img.shields.io/github/actions/workflow/status/TavstalDev/nexus/release.yml?branch=stable&label=build&style=plastic-square)
+![CodeFactor](https://www.codefactor.io/repository/github/TavstalDev/nexus/badge)
+![Release](https://img.shields.io/github/v/release/TavstalDev/nexus?style=plastic-square)
+![Downloads](https://img.shields.io/github/downloads/TavstalDev/nexus/total?style=plastic-square)
+![Issues](https://img.shields.io/github/issues/TavstalDev/nexus?style=plastic-square)
+![Code Size](https://img.shields.io/github/languages/code-size/TavstalDev/nexus)
+![License](https://img.shields.io/github/license/TavstalDev/nexus)
 
 ## Description
 Nexus is a velocity plugin that enhances the management of a Minecraft server network by providing essential features for staff and players.
