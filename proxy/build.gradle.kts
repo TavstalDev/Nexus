@@ -54,6 +54,9 @@ configurations.runtimeClasspath {
 }
 
 tasks {
+    jar {
+        enabled = false
+    }
     shadowJar {
         archiveBaseName.set("nexus-proxy")
         archiveClassifier.set("")
