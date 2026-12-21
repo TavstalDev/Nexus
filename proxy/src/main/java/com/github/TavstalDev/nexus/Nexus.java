@@ -2,7 +2,6 @@ package com.github.TavstalDev.nexus;
 
 import com.github.TavstalDev.nexus.config.reporting.Report;
 import com.github.TavstalDev.nexus.events.*;
-import com.github.TavstalDev.nexus.metrics.Metrics;
 import com.github.TavstalDev.nexus.services.commands.CommandService;
 import com.github.TavstalDev.nexus.services.commands.ICommandService;
 import com.github.TavstalDev.nexus.services.config.ConfigService;
@@ -32,6 +31,7 @@ import com.velocitypowered.api.proxy.ProxyServer;
 import com.velocitypowered.api.scheduler.ScheduledTask;
 import lombok.Getter;
 import lombok.SneakyThrows;
+import org.bstats.velocity.Metrics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -136,6 +136,7 @@ public class Nexus {
             new ProxyPingEventListener(this, logger, configService, staffService);
             new ConnectEventListener(this, configService, staffService);
             new DisconnectEventListener(this, configService, staffService);
+            proxy.getChannelRegistrar().register(NexusConstants.CHANNEL);
 
             //#endregion
 

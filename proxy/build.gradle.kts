@@ -2,11 +2,13 @@ plugins {
     java
     id("org.jetbrains.gradle.plugin.idea-ext") version "1.4.1"
     id("net.kyori.blossom") version "2.2.0"
+    id("com.gradleup.shadow") version "9.3.1"
 }
 
 val velocityVer = project.property("velocityVersion") as String
 val configurateVersion = project.property("configurateVersion") as String
 val guavaVersion = project.property("guavaVersion") as String
+val bStatsVelocityVersion = project.property("bStatsVelocityVersion") as String
 val luckPermsVersion = project.property("luckPermsVersion") as String
 val projectPackageName = "${project.group}.nexus"
 
@@ -37,11 +39,13 @@ dependencies {
     implementation("org.spongepowered:configurate-yaml:${configurateVersion}")
     // Guava Caching
     implementation("com.google.guava:guava:${guavaVersion}")
+    // bstats
+    implementation("org.bstats:bstats-velocity:${bStatsVelocityVersion}")
 }
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
@@ -50,9 +54,17 @@ configurations.runtimeClasspath {
 }
 
 tasks {
-    jar {
+    shadowJar {
         archiveBaseName.set("nexus-proxy")
         archiveClassifier.set("")
+        configurations = project.configurations.runtimeClasspath.map { setOf(it) }
+
+        dependencies {
+            // Only merge bStats into the final jar, no other dependencies
+            exclude { it.moduleGroup != "org.bstats" }
+        }
+
+        relocate("org.bstats", project.group.toString())
     }
 }
 
