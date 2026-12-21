@@ -1,6 +1,5 @@
 package com.github.TavstalDev.nexus.services.customChat;
 
-import com.github.TavstalDev.nexus.config.Messages;
 import com.github.TavstalDev.nexus.config.main.CustomChatConfig;
 import com.github.TavstalDev.nexus.services.config.IConfigService;
 import com.github.TavstalDev.nexus.util.MessageUtils;
@@ -14,11 +13,11 @@ import java.util.UUID;
 
 /** {@inheritDoc} */
 public class CustomChatService implements ICustomChatService {
-    private final Messages messages;
+    private final IConfigService configService;
     private final HashMap<UUID, String> toggledChats = new HashMap<>();
 
     public CustomChatService(IConfigService configService) {
-        this.messages = configService.getMessages();
+        this.configService = configService;
     }
 
     /** {@inheritDoc} */
@@ -26,6 +25,7 @@ public class CustomChatService implements ICustomChatService {
     public void toggleChat(@NotNull Player player, @NotNull String chatName) {
         final UUID playerUUID = player.getUniqueId();
         final boolean hasToggled = toggledChats.containsKey(playerUUID);
+        final var messages = configService.getMessages();
 
         if (hasToggled && toggledChats.get(playerUUID).equals(chatName)) {
             // Turn off the toggled chat if the player is already in the specified chat.
@@ -44,7 +44,15 @@ public class CustomChatService implements ICustomChatService {
 
     /** {@inheritDoc} */
     @Override
-    public @Nullable CustomChatConfig getToggledChat(@NotNull UUID playerUUID) {
-        return null;
+    public @Nullable CustomChatConfig getToggledChat(@NotNull UUID playerId) {
+        if (!toggledChats.containsKey(playerId))
+            return null;
+
+        String chatName = toggledChats.get(playerId);
+        if (chatName == null || chatName.isEmpty())
+            return null;
+
+        final var settings = configService.getSettings();
+        return settings.getCustomChatByName(chatName);
     }
 }
