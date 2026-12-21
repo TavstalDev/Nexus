@@ -13,8 +13,6 @@ public class LuckPermsPrefixService implements IPrefixService {
 
     /**
      * Constructs a LuckPrefix instance with the specified LuckPerms instance.
-     *
-     * @param luckPerms The LuckPerms instance used to retrieve user and group data.
      */
     public LuckPermsPrefixService() {
         this.luckPerms = LuckPermsProvider.get();

@@ -11,10 +11,6 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Map;
 
 /**
- * The MessageUtil class provides utility methods for sending rich messages to players or command sources.
- * It supports parameterized messages and color code translations.
- */
-/**
  * Message formatting and sending helpers.
  */
 public class MessageUtils {
@@ -46,10 +42,10 @@ public class MessageUtils {
         return AdventureUtils.parse(buildMessage(message, parameters), true);
     }
 
-    @SneakyThrows
     /**
      * Sends a formatted message to a command source.
      */
+    @SneakyThrows
     public static void sendRichMsg(CommandSource player, String message) {
         message = message.replace("%prefix%", Nexus.instance.getRequiredService(IConfigService.class).getSettings().getPrefix());
         player.sendMessage(AdventureUtils.parse(message, true));
