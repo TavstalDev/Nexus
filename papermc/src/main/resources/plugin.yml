@@ -1,6 +1,6 @@
 main: com.github.TavstalDev.nexus.Nexus
 version: '1.0.0'
-api-version: '1.21'
+api-version: '1.13'
 
 name: Nexus
 prefix: Nexus
