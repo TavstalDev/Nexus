@@ -136,7 +136,6 @@ public class Nexus {
             new ProxyPingEventListener(this, logger, configService, staffService);
             new ConnectEventListener(this, configService, staffService);
             new DisconnectEventListener(this, configService, staffService);
-            proxy.getChannelRegistrar().register(NexusConstants.CHANNEL);
 
             //#endregion
 
