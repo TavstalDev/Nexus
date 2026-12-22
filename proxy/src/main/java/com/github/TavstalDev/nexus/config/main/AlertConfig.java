@@ -1,11 +1,11 @@
 package com.github.TavstalDev.nexus.config.main;
 
+import com.github.TavstalDev.nexus.util.SetUtil;
 import lombok.Getter;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
 import java.util.LinkedHashSet;
-import java.util.Set;
 
 @Getter
 @SuppressWarnings("FieldMayBeFinal")
@@ -22,8 +22,8 @@ public class AlertConfig {
 
     public AlertConfig() {
         enabled = true;
-        aliases = new LinkedHashSet<>(Set.of("alert", "ac", "announce"));
-        permission = "nexus.alert.use";
+        aliases = SetUtil.of("alert", "ac", "announce");
+        permission = "nexus.command.alert";
         format = "&8(&c<hover:show_text:'&cAlert'>\uD83D\uDCE3</hover>&8) &8» &f{message}";
     }
 

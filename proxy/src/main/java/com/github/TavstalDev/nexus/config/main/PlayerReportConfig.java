@@ -1,11 +1,11 @@
 package com.github.TavstalDev.nexus.config.main;
 
+import com.github.TavstalDev.nexus.util.SetUtil;
 import lombok.Getter;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
 import java.util.LinkedHashSet;
-import java.util.Set;
 
 @Getter
 @SuppressWarnings("FieldMayBeFinal")
@@ -34,13 +34,13 @@ public class PlayerReportConfig {
     public PlayerReportConfig() {
         enabled = true;
         notifyOnLogin = true;
-        aliases = new LinkedHashSet<>(Set.of("report", "rt"));
+        aliases = SetUtil.of("report", "rt");
         cooldown = 3;
         format = "&8(&c<hover:show_text:'&cReport'>\uD83D\uDEA8</hover>&8) &8» &f{reporter} &7reported &f{reported} &7on &f{server} &7for &f{reason}";
         permission = "nexus.report.use";
         notifyPermission = "nexus.report.notify";
         bypassPermission = "nexus.report.bypass";
-        reportTemplates = new LinkedHashSet<>(Set.of("Griefing", "Cheating", "Harassment", "Spamming", "Other"));
+        reportTemplates = SetUtil.of("Griefing", "Cheating", "Harassment", "Spamming", "Other");
     }
 
     public PlayerReportConfig(boolean enabled, boolean notifyOnLogin, LinkedHashSet<String> aliases, int cooldown, String format, String permission, String notifyPermission, String bypassPermission, LinkedHashSet<String> reportTemplates) {

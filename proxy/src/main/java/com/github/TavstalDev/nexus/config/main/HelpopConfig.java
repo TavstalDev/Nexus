@@ -1,11 +1,11 @@
 package com.github.TavstalDev.nexus.config.main;
 
+import com.github.TavstalDev.nexus.util.SetUtil;
 import lombok.Getter;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
 import java.util.LinkedHashSet;
-import java.util.Set;
 
 @Getter
 @SuppressWarnings("FieldMayBeFinal")
@@ -26,7 +26,7 @@ public class HelpopConfig {
 
     public HelpopConfig() {
         enabled = true;
-        aliases = new LinkedHashSet<>(Set.of("helpop", "hc", "help"));
+        aliases = SetUtil.of("helpop", "hc", "help");
         format = "&8(&b<hover:show_text:'&bHelpop'>\u2753</hover>&8) &7%player% &8[&7%server%&8] &8» &f%message%";
         cooldown = 30;
         permission = "nexus.helpop.use";

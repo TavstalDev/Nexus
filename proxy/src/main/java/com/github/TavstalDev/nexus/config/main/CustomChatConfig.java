@@ -1,11 +1,11 @@
 package com.github.TavstalDev.nexus.config.main;
 
+import com.github.TavstalDev.nexus.util.SetUtil;
 import lombok.Getter;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
 import java.util.LinkedHashSet;
-import java.util.Set;
 
 @Getter
 @SuppressWarnings("FieldMayBeFinal")
@@ -30,7 +30,7 @@ public class CustomChatConfig {
         this.enabled = false;
         this.chatName = "customchat";
         this.allowToggle = true;
-        this.commands = new LinkedHashSet<>(Set.of("customchat", "cc"));
+        this.commands = SetUtil.of("customchat", "cc");
         this.requirePermission = false;
         this.permission = "nexus.customchat.use";
         this.format = "&8[&bCustomChat}&8] &f{player} &8» &f{message}";
