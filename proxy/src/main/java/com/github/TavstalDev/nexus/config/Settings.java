@@ -17,8 +17,6 @@ public class Settings {
     private final boolean debug;
     private final String prefix;
 
-    private final LinkedHashSet<String> lobbyServers;
-
     private final AntiCrashHandlerConfig antiCrashHandler;
 
     private final AlertConfig alert;
@@ -34,7 +32,6 @@ public class Settings {
     public Settings() {
         this.debug = false;
         this.prefix = "&3Nexus &8»&r";
-        this.lobbyServers = SetUtil.of("lobby1", "lobby2");
         this.antiCrashHandler = new AntiCrashHandlerConfig();
         this.alert = new AlertConfig(
                 true,
