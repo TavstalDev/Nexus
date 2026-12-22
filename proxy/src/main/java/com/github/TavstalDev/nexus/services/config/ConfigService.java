@@ -27,7 +27,7 @@ public class ConfigService implements IConfigService {
         this.fileService = fileService;
         var dataPath = Nexus.instance.getDataFolder();
         configPath = dataPath.resolve("config.yml");
-        maintenancePath = dataPath.resolve("maintenance.json");
+        maintenancePath = dataPath.resolve("maintenance.yml");
         messagesPath = dataPath.resolve("messages.yml");
         reload(EConfigType.ALL);
     }
