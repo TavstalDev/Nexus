@@ -37,8 +37,6 @@ dependencies {
     implementation("org.spongepowered:configurate-core:${configurateVersion}")
     // YAML Format Support
     implementation("org.spongepowered:configurate-yaml:${configurateVersion}")
-    // Guava Caching
-    implementation("com.google.guava:guava:${guavaVersion}")
     // bstats
     implementation("org.bstats:bstats-velocity:${bStatsVelocityVersion}")
 }
