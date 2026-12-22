@@ -7,7 +7,6 @@ plugins {
 
 val velocityVer = project.property("velocityVersion") as String
 val configurateVersion = project.property("configurateVersion") as String
-val guavaVersion = project.property("guavaVersion") as String
 val bStatsVelocityVersion = project.property("bStatsVelocityVersion") as String
 val luckPermsVersion = project.property("luckPermsVersion") as String
 val projectPackageName = "${project.group}.nexus"
