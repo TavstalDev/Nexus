@@ -33,13 +33,28 @@ Nexus is a Velocity plugin for managing a Minecraft server network. This reposit
 - Custom chat commands are created from `config.yml`
 
 ## Permissions
-Some permissions are configurable in `config.yml`. Static permissions:
-- `nexus.staff` - Marks a player as staff (used by staff tracking)
+`/nexus` requires no permission. All other permission nodes are listed below; those in `config.yml` can be changed, with the default node shown.
+
+### Static permissions
+- `nexus.staff` - Marks a player as staff (staff tracking, staff connect/disconnect announcements, `/stafflist`)
 - `nexus.command.findplayer` - Use `/findplayer`
 - `nexus.command.sendplayer` - Use `/sendplayer`
 - `nexus.command.maintenance` - Use `/maintenance`
 - `nexus.command.reportlist` - Use `/reportlist`
 - `nexus.command.stafflist` - Use `/stafflist`
+
+### Configurable permissions (`config.yml`)
+| Default permission | `config.yml` setting | Description |
+| --- | --- | --- |
+| `nexus.command.alert` | `alert.permission` | Use `/alert` to send global announcements |
+| `nexus.report.use` | `player-report.permission` | Use `/report` |
+| `nexus.report.notify` | `player-report.notify-permission` | Receive report notifications (including on login) |
+| `nexus.report.bypass` | `player-report.bypass-permission` | Prevents the player from being reported |
+| `nexus.helpop.use` | `helpop.permission` | Use `/helpop` |
+| `nexus.helpop.see` | `helpop.staff-permission` | Receive helpop messages |
+| `nexus.customchat.staff` | `custom-chats` entry | Use `/staffchat` (aliases: `sc`, `schat`) and receive staff chat messages |
+| `nexus.customchat.admin` | `custom-chats` entry| Use `/adminchat` (aliases: `ac`, `achat`) and receive admin chat messages (channel disabled by default) |
+| `nexus.customchat.use` | Default `permission` for newly added `custom-chats` entries | Default permission node for additional custom chat channels |
 
 ## Build
 Requirements:
