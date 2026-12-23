@@ -34,9 +34,9 @@ public class PlayerReportConfig {
     public PlayerReportConfig() {
         enabled = true;
         notifyOnLogin = true;
-        aliases = SetUtil.of("report", "rt");
+        aliases = SetUtil.of("report", "preport", "playerreport");
         cooldown = 3;
-        format = "&8(&c<hover:show_text:'&cReport'>\uD83D\uDEA8</hover>&8) &8» &f{reporter} &7reported &f{reported} &7on &f{server} &7for &f{reason}";
+        format = "&4&l[<hover:show_text:'&cPlayer Report'>Report</hover>]&r &2%player% &areported &2%reported% &8» &7%reason%";
         permission = "nexus.report.use";
         notifyPermission = "nexus.report.notify";
         bypassPermission = "nexus.report.bypass";

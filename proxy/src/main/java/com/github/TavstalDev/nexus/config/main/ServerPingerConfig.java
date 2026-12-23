@@ -21,7 +21,7 @@ public class ServerPingerConfig {
     private ServerSpooferConfig spoofer;
 
     public ServerPingerConfig() {
-        this.enabled = true;
+        this.enabled = false;
         this.motds = List.of(new ServerMotdConfig());
         this.spoofer = new ServerSpooferConfig();
     }

@@ -22,9 +22,9 @@ public class AlertConfig {
 
     public AlertConfig() {
         enabled = true;
-        aliases = SetUtil.of("alert", "ac", "announce");
+        aliases = SetUtil.of("alert", "announce");
         permission = "nexus.command.alert";
-        format = "&8(&c<hover:show_text:'&cAlert'>\uD83D\uDCE3</hover>&8) &8» &f{message}";
+        format = "&c<hover:show_text:'&cNetwork Alert'>Alert</hover> &8» &f%message%";
     }
 
     public AlertConfig(boolean enabled, LinkedHashSet<String> aliases, String permission, String format) {

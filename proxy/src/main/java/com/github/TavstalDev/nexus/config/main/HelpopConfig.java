@@ -26,8 +26,8 @@ public class HelpopConfig {
 
     public HelpopConfig() {
         enabled = true;
-        aliases = SetUtil.of("helpop", "hc", "help");
-        format = "&8(&b<hover:show_text:'&bHelpop'>\u2753</hover>&8) &7%player% &8[&7%server%&8] &8» &f%message%";
+        aliases = SetUtil.of("hop", "hc", "seekhelp", "sos", "staff", "admin");
+        format = "&e&l[HelpOp]&r &6%player% &7(%server%) &8» &f%message%";
         cooldown = 30;
         permission = "nexus.helpop.use";
         staffPermission = "nexus.helpop.see";

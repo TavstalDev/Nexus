@@ -1,15 +1,12 @@
 package com.github.TavstalDev.nexus.config;
 
 import com.github.TavstalDev.nexus.config.main.*;
-import com.github.TavstalDev.nexus.config.main.pinger.ServerMotdConfig;
-import com.github.TavstalDev.nexus.config.main.pinger.ServerSpooferConfig;
 import com.github.TavstalDev.nexus.util.SetUtil;
 import lombok.Getter;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
 import java.util.LinkedHashSet;
-import java.util.List;
 
 @Getter
 @ConfigSerializable
@@ -33,31 +30,9 @@ public class Settings {
         this.debug = false;
         this.prefix = "&3Nexus &8»&r";
         this.antiCrashHandler = new AntiCrashHandlerConfig();
-        this.alert = new AlertConfig(
-                true,
-                SetUtil.of("alert", "announce"),
-                "nexus.command.alert",
-                "&c<hover:show_text:'&cNetwork Alert'>Alert</hover> &8» &f%message%"
-        );
-        this.playerReport = new PlayerReportConfig(
-                true,
-                true,
-                SetUtil.of("report", "preport", "playerreport"),
-                3,
-                "&4&l[<hover:show_text:'&cPlayer Report'>Report</hover>]&r &2%player% &areported &2%reported% &8» &7%reason%",
-                "nexus.report.use",
-                "nexus.report.notify",
-                "nexus.report.bypass",
-                SetUtil.of("Griefing", "Cheating", "Harassment", "Spamming", "Other")
-        );
-        this.helpop = new HelpopConfig(
-                true,
-                SetUtil.of("hop", "hc", "seekhelp", "sos", "staff", "admin"),
-                "&e&l[HelpOp]&r &6%player% &7(%server%) &8» &f%message%",
-                30,
-                "nexus.helpop.use",
-                "nexus.helpop.see"
-        );
+        this.alert = new AlertConfig();
+        this.playerReport = new PlayerReportConfig();
+        this.helpop = new HelpopConfig();
         this.customChats = SetUtil.of(
                 new CustomChatConfig(
                         true,
@@ -77,11 +52,7 @@ public class Settings {
                         "nexus.customchat.admin",
                         "<hover:show_text:'&4Admin Chat'>&4&l[A]</hover> &7%player%&8: &f%message%"
                 ));
-        this.serverPinger = new ServerPingerConfig(
-                false,
-                List.of(new ServerMotdConfig("&b&lExample &8[&31.21.х&8]", "&8> &7Welcome to the &bExample&7 network!")),
-                new ServerSpooferConfig()
-        );
+        this.serverPinger = new ServerPingerConfig();
     }
 
     public @Nullable CustomChatConfig getCustomChatByName(String name) {
