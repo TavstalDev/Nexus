@@ -19,6 +19,10 @@ import com.github.TavstalDev.nexus.services.reports.IPlayerReportService;
 import com.github.TavstalDev.nexus.services.reports.PlayerReportService;
 import com.github.TavstalDev.nexus.services.staff.IStaffService;
 import com.github.TavstalDev.nexus.services.staff.StaffService;
+import com.github.TavstalDev.nexus.util.VersionUtils;
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.inject.Inject;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
@@ -35,11 +39,17 @@ import org.bstats.velocity.Metrics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -71,6 +81,8 @@ public class Nexus {
     private final Metrics.Factory metricsFactory;
 
     private final HashMap<Class<?>, Object> _serviceCollection = new HashMap<>();
+
+    private final String downloadUrl = "https://api.github.com/repos/TavstalDev/nexus/releases/latest";
 
     private ScheduledTask reportCleanerTask;
 
@@ -148,7 +160,23 @@ public class Nexus {
                 logger.error("Failed to initialize metrics.", ex);
             }
             //#endregion
-            logger.ok(String.format("nexusProxy v%s has been enabled!", NexusConstants.VERSION));
+
+            logger.info(String.format("nexusProxy v%s has been enabled!", NexusConstants.VERSION));
+
+            isUpToDate().thenAccept(upToDate -> {
+                if (upToDate == null)
+                    return;
+
+                if (upToDate) {
+                    logger.info("Plugin is up to date!");
+                    return;
+                }
+
+                logger.warn("A new version of the plugin is available at: " + downloadUrl);
+            }).exceptionally(e -> {
+                logger.error("Failed to determine update status: " + e.toString());
+                return null;
+            });
         }
         catch (Exception ex) {
             logger.error("An error occurred while enabling nexusProxy.", ex);
@@ -165,7 +193,7 @@ public class Nexus {
             if (this.reportCleanerTask != null)
                 this.reportCleanerTask.cancel();
             commandService.unregisterAll();
-            logger.ok(String.format("nexusProxy v%s has been disabled!", NexusConstants.VERSION));
+            logger.info(String.format("nexusProxy v%s has been disabled!", NexusConstants.VERSION));
         }
         finally {
             _serviceCollection.clear();
@@ -185,5 +213,61 @@ public class Nexus {
             throw new Exception("Failed to get required service for: " + clazz.getName());
 
         return clazz.cast(obj);
+    }
+
+    private CompletableFuture<@Nullable Boolean> isUpToDate() {
+        return CompletableFuture.supplyAsync(() -> {
+            logger.debug("Checking for updates...");
+            URL url;
+            try
+            {
+                url = new URL(downloadUrl);
+            }
+            catch (Exception ex) {
+                logger.error("Failed to get downloadURL.", ex);
+                return null;
+            }
+
+            HttpURLConnection connection = null;
+            try {
+                connection = (HttpURLConnection) url.openConnection();
+                connection.setRequestMethod("GET");
+                connection.setConnectTimeout(5000); // 5 seconds timeout
+                connection.setReadTimeout(5000);
+
+                int responseCode = connection.getResponseCode();
+                if (responseCode != 200) {
+                    logger.error("Up to date check failed with " + responseCode + " status code.");
+                    return null;
+                }
+
+                try (BufferedReader reader = new BufferedReader(
+                        new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8))) {
+
+                    JsonElement jsonElement = new Gson().fromJson(reader, JsonElement.class);
+                    if (jsonElement == null || !jsonElement.isJsonObject()) {
+                        logger.warn("Unexpected response from " + downloadUrl);
+                        return null;
+                    }
+
+                    JsonObject jsonObject = jsonElement.getAsJsonObject();
+                    if (!jsonObject.has("tag_name") || jsonObject.get("tag_name").isJsonNull()) {
+                        logger.warn("Response from " + downloadUrl + " has no tag_name.");
+                        return null;
+                    }
+
+                    String latestVersion = jsonObject.get("tag_name").getAsString();
+                    return !VersionUtils.isANewer(latestVersion, NexusConstants.VERSION);
+                }
+            }
+            catch (Exception ex) {
+                logger.error("Failed to send up to date check.", ex);
+                return null;
+            }
+            finally {
+                if (connection != null)
+                    connection.disconnect();
+            }
+        });
     }
 }
