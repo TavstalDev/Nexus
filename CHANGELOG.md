@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.1.1] - 2026-12-23
+
+### Added
+- Startup update check against the GitHub Releases API, logging a warning when a newer version of the plugin is available.
+- `VersionUtils` for parsing and comparing version strings.
+
 ## [1.1.0] - 2026-12-23
 
 ### Added
@@ -68,6 +74,7 @@ All notable changes to this project are documented in this file.
 - Hub/lobby command support.
 - Configuration and message files for plugin customization.
 
+[1.1.1]: https://github.com/TavstalDev/nexus/releases/tag/v1.1.1
 [1.1.0]: https://github.com/TavstalDev/nexus/releases/tag/v1.1.0
 [1.0.3]: https://github.com/TavstalDev/nexus/releases/tag/v1.0.3
 [1.0.2]: https://github.com/TavstalDev/nexus/releases/tag/v1.0.2
