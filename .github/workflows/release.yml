@@ -1,5 +1,5 @@
-# Purpose: This GitHub Actions workflow builds the Paper plugin and creates a release on the stable branch securely.
-name: Build and Release Paper Plugin
+# Purpose: This GitHub Actions workflow builds the plugin and creates a release on the stable branch securely.
+name: Build and Release Plugin
 
 on:
   push:
@@ -44,11 +44,11 @@ jobs:
       - name: Extract version from JAR file name
         id: extract_version
         run: |
-            # Locate the built JAR file inside bootstrap/build/libs/
-            jar_file=$(find bootstrap/build/libs -name "*.jar" ! -name "*-sources.jar" ! -name "*-javadoc.jar" ! -name "*-all.jar" ! -name "*-shaded.jar" | head -n 1)
+            # Locate the built JAR file inside proxy/build/libs/
+            jar_file=$(find proxy/build/libs -name "*.jar" ! -name "*-sources.jar" ! -name "*-javadoc.jar" ! -name "*-all.jar" ! -name "*-shaded.jar" | head -n 1)
             
             if [ -z "$jar_file" ]; then
-              echo "Error: No JAR file found in bootstrap/build/libs!"
+              echo "Error: No JAR file found in proxy/build/libs!"
               exit 1
             fi
             
