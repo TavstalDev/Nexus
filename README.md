@@ -86,4 +86,4 @@ Runtime configuration files are created in the proxy plugin data folder:
 This project is licensed under the **GNU General Public License v3.0**. See [LICENSE](LICENSE).
 
 ## Contact
-Use the [GitHub issue tracker](https://github.com/TavstalDev/Nexus/issues) for bugs and feature requests.
+Use the [GitHub issue tracker](https://github.com/TavstalDev/nexus/issues) for bugs and feature requests.
